@@ -1,0 +1,26 @@
+# Component_KC
+
+Bibliothèque KiCad personnelle : symboles, empreintes, modèles 3D, BOM et docs des composants commandés chez Digi-Key.
+
+## Structure
+- `bom/bom.csv` : facture (réf Digi-Key, quantités, statut `OK` / `À vérifier`)
+- `bom/components.json` : correspondance composant → symbole/empreinte KiCad (source de la génération)
+- `symbols/Component_KC.kicad_sym`, `footprints/Component_KC.pretty/`, `3dmodels/Component_KC.3dshapes/`
+- `docs/datasheets/` : datasheets (à ajouter), `hardware/` : vos projets KiCad
+- `scripts/build_libs.py` : régénère les libs depuis les dépôts officiels KiCad (tag 9.0.0)
+- `scripts/install_kicad.sh|.py` : installe dans KiCad
+
+## Installation dans KiCad
+```bash
+git clone https://github.com/TakDai/Component_KC && cd Component_KC
+./scripts/install_kicad.sh            # toutes les versions KiCad détectées
+./scripts/install_kicad.sh --version 9.0
+./scripts/install_kicad.sh --uninstall
+```
+Windows : `python scripts\install_kicad.py`. Redémarrez KiCad ensuite. Le script enregistre la bibliothèque `Component_KC` (symboles + empreintes) et la variable `COMPONENT_KC_DIR` pour les modèles 3D.
+
+## Mise à jour
+Éditez `bom/components.json` puis `python3 scripts/build_libs.py`.
+
+## À compléter
+Les lignes `À vérifier` de la BOM n'ont pas pu être identifiées automatiquement (référence fabricant inconnue) : vérifiez-les sur Digi-Key. Les empreintes des potentiomètres PDB181, jacks RCJ et supports DIP sont des approximations à valider avec la datasheet.

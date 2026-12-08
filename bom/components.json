@@ -1,0 +1,11 @@
+[
+ {"ref":"R","digikey":["100XBK-ND","1.00KXBK-ND","10.0KXBK-ND","CF14JT47K0CT-ND","CF14JT100KCT-ND"],"symbol":"Device:R","footprint":"Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal","name":"R_Axial_0207"},
+ {"digikey":["PDB181-K420K-103A2-ND","PDB181-K425K-104B-ND","PDB181-K420K-103B-ND"],"symbol":"Device:R_Potentiometer","footprint":"Potentiometer_THT:Potentiometer_Alps_RK09K_Single_Vertical","name":"Pot_Rotary","note":"Bourns PDB181 : empreinte RK09K approximative, à vérifier"},
+ {"digikey":["PTA4543-2015CPB103-ND"],"symbol":"Device:R_Potentiometer","footprint":"Potentiometer_THT:Potentiometer_Bourns_PTA4543_Single_Slide","name":"Pot_Slide"},
+ {"digikey":["1N4148FSCT-ND"],"symbol":"Diode:1N4148","footprint":"Diode_THT:D_DO-35_SOD27_P7.62mm_Horizontal","name":"1N4148"},
+ {"digikey":["296-NE555P-ND"],"symbol":"Timer:NE555P","footprint":"Package_DIP:DIP-8_W7.62mm","name":"NE555P"},
+ {"digikey":["754-1263-ND","754-1264-ND"],"symbol":"Device:LED","footprint":"LED_THT:LED_D5.0mm","name":"LED_5mm"},
+ {"digikey":["BC1084CT-ND"],"symbol":"Device:C","footprint":"Capacitor_THT:C_Disc_D5.0mm_W2.5mm_P5.00mm","name":"C_Radial_5mm"},
+ {"digikey":["CP-1413-ND","CP-1415-ND"],"symbol":"Connector_Audio:AudioJack3","footprint":"Connector_Audio:Jack_3.5mm_CUI_SJ1-3525N_Horizontal","name":"Jack_3.5mm","note":"CUI/Same Sky RCJ : empreinte SJ1 approximative, à vérifier"},
+ {"digikey":["ED3044-5-ND"],"symbol":"Connector_Generic:Conn_02x04_Odd_Even","footprint":"Package_DIP:DIP-8_W7.62mm","name":"DIP_Socket","note":"Support DIP On Shore : nb de broches à vérifier"}
+]
