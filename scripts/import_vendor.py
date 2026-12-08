@@ -43,6 +43,8 @@ for z in sorted((ROOT/"vendor").glob("*.zip")):
                 lib = SYM.read_text()
                 for sname, blk in top_level(data.decode(errors="ignore")):
                     if f'(symbol "{sname}"' in lib: continue
+                    # pointer l'empreinte vers la lib Component_KC
+                    blk = re.sub(r'(\(property "Footprint" ")[^":]*:', r'\1Component_KC:', blk, 1)
                     lib = lib.rstrip()[:-1] + "\n\t" + blk + "\n)\n"; n += 1
                 SYM.write_text(lib)
     print("importé:", z.name)

@@ -38,11 +38,11 @@ Les `.kicad_mod`, `.kicad_sym`, `.step`/`.wrl` sont ajoutés à `Component_KC`.
 ## Ajouter un composant en une commande
 ```bash
 pip install easyeda2kicad
-python3 scripts/add_part.py C2286 --digikey 296-NE555P-ND --qty 4 --desc "NE555P"
+python3 scripts/add_part.py C123456 --digikey XXX-ND --qty 4 --desc "Description"
 ```
 Le numéro LCSC se trouve sur https://lcsc.com ou https://jlcpcb.com/parts (recherche par référence fabricant). Symbole, empreinte et 3D sont ajoutés à `Component_KC` et à la BOM.
 
 ## Windows (double-clic)
 1. Sur GitHub : **Code → Download ZIP**, décompressez (par ex. dans `Documents`).
 2. Double-cliquez sur `install_windows.bat` (installe Python si besoin + la lib dans KiCad).
-3. Pour ajouter un composant : ouvrez une invite dans le dossier et tapez `add_part.bat C2286`.
+3. Pour ajouter un composant : ouvrez une invite dans le dossier et tapez `add_part.bat C123456`.
