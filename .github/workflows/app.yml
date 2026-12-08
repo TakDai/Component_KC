@@ -1,0 +1,86 @@
+name: Build app
+
+on:
+  push:
+    paths: ["app/**", ".github/workflows/app.yml"]
+    tags: ["v*"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: windows-latest
+            name: ComponentKC-Windows
+          - os: ubuntu-22.04
+            name: ComponentKC-Linux
+          - os: macos-latest
+            name: ComponentKC-macOS
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: jurplel/install-qt-action@v4
+        with:
+          version: "6.7.*"
+          cache: true
+
+      - name: Configure
+        run: cmake -S app -B build -DCMAKE_BUILD_TYPE=Release
+
+      - name: Build
+        run: cmake --build build --config Release --parallel
+
+      - name: Package (Windows)
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory dist | Out-Null
+          Copy-Item build/Release/ComponentKC.exe dist/
+          windeployqt --release --no-translations dist/ComponentKC.exe
+          Compress-Archive dist/* "${{ matrix.name }}.zip"
+
+      - name: Package (macOS)
+        if: runner.os == 'macOS'
+        run: |
+          macdeployqt build/ComponentKC.app -dmg
+          mv build/ComponentKC.dmg "${{ matrix.name }}.dmg"
+
+      - name: Package (Linux AppImage)
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update && sudo apt-get install -y libfuse2 libxkbcommon-x11-0 libxcb-cursor0
+          wget -q https://github.com/linuxdeploy/linuxdeploy/releases/download/continuous/linuxdeploy-x86_64.AppImage
+          wget -q https://github.com/linuxdeploy/linuxdeploy-plugin-qt/releases/download/continuous/linuxdeploy-plugin-qt-x86_64.AppImage
+          chmod +x linuxdeploy*.AppImage
+          mkdir -p AppDir/usr/share/applications AppDir/usr/share/icons/hicolor/256x256/apps
+          cp app/packaging/componentkc.desktop AppDir/usr/share/applications/
+          cp app/packaging/componentkc.png AppDir/usr/share/icons/hicolor/256x256/apps/
+          export QMAKE=$(which qmake6 || which qmake)
+          ./linuxdeploy-x86_64.AppImage --appdir AppDir -e build/ComponentKC \
+            -d app/packaging/componentkc.desktop -i app/packaging/componentkc.png --plugin qt --output appimage
+          mv ComponentKC*.AppImage "${{ matrix.name }}.AppImage"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.name }}
+          path: |
+            ${{ matrix.name }}.zip
+            ${{ matrix.name }}.dmg
+            ${{ matrix.name }}.AppImage
+          if-no-files-found: error
+
+      - name: Release
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            ${{ matrix.name }}.zip
+            ${{ matrix.name }}.dmg
+            ${{ matrix.name }}.AppImage
+          fail_on_unmatched_files: false

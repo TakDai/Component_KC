@@ -46,3 +46,25 @@ Le numéro LCSC se trouve sur https://lcsc.com ou https://jlcpcb.com/parts (rech
 1. Sur GitHub : **Code → Download ZIP**, décompressez (par ex. dans `Documents`).
 2. Double-cliquez sur `install_windows.bat` (installe Python si besoin + la lib dans KiCad).
 3. Pour ajouter un composant : ouvrez une invite dans le dossier et tapez `add_part.bat C123456`.
+
+## Application Component KC (C++ / Qt 6)
+Application native (Windows, Linux, macOS) pour gérer le catalogue et le **connecter en direct à KiCad** via une
+[bibliothèque HTTP KiCad](https://dev-docs.kicad.org/en/apis-and-binding/http-libraries/index.html).
+
+**Téléchargement** : onglet *Actions* (artefacts) ou *Releases* du dépôt GitHub → `ComponentKC-Windows.zip`, décompresser, lancer `ComponentKC.exe`.
+
+**Utilisation**
+1. Au premier lancement, choisissez le dossier `Component_KC` : la BOM (`bom/bom.csv`) est importée automatiquement.
+2. **Connecter à KiCad** : enregistre `Component_KC_Catalogue` (catalogue servi par l'appli), `Component_KC` (symboles/empreintes) et `COMPONENT_KC_DIR` dans la config de KiCad 10. Redémarrez KiCad.
+3. Dans l'éditeur de schéma, *Ajouter un symbole* → `Component_KC_Catalogue` → vos composants par catégorie, avec empreinte, datasheet, Digi-Key, LCSC, stock…
+4. Laissez l'application ouverte pendant que KiCad l'utilise (serveur local `http://127.0.0.1:8765`).
+
+**Ajouter des composants**
+- *Ajouter depuis LCSC…* : un ou plusieurs numéros `C…` (nécessite `python -m pip install easyeda2kicad`).
+- *Importer zip…* ou glisser-déposer : archives SnapMagic / Ultra Librarian / SamacSys au format KiCad.
+- *Ajouter depuis KiCad…* : choisir un symbole et une empreinte des bibliothèques KiCad installées.
+- Toutes les cellules sont modifiables ; *Choisir symbole / empreinte* pour la ligne sélectionnée.
+
+Les composants sans symbole (catégorie « À identifier ») ne sont pas exposés à KiCad.
+
+**Compiler** : `cmake -S app -B build && cmake --build build` (Qt ≥ 6.2 : Widgets, Network, Sql).

@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=Component KC
+Comment=Catalogue de composants pour KiCad
+Exec=ComponentKC
+Icon=componentkc
+Categories=Development;Electronics;
