@@ -2,7 +2,7 @@
 """Télécharge depuis les dépôts officiels KiCad les symboles, empreintes et modèles 3D
 listés dans bom/components.json et génère les bibliothèques Component_KC du repo."""
 import json, re, sys, urllib.request, urllib.parse, pathlib
-REF = "9.0.0"  # tag officiel KiCad (compatible KiCad 9 et 10)
+REF = "9.0.0"  # tag officiel KiCad (compatible KiCad 9 et 10; KiCad 10 lit les libs 9.0)
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 RAW = "https://gitlab.com/kicad/libraries/{repo}/-/raw/{ref}/{path}"
 def get(repo, path):

@@ -14,7 +14,7 @@ Bibliothèque KiCad personnelle : symboles, empreintes, modèles 3D, BOM et docs
 ```bash
 git clone https://github.com/TakDai/Component_KC && cd Component_KC
 ./scripts/install_kicad.sh            # toutes les versions KiCad détectées
-./scripts/install_kicad.sh --version 9.0
+./scripts/install_kicad.sh --version 10.0
 ./scripts/install_kicad.sh --uninstall
 ```
 Windows : `python scripts\install_kicad.py`. Redémarrez KiCad ensuite. Le script enregistre la bibliothèque `Component_KC` (symboles + empreintes) et la variable `COMPONENT_KC_DIR` pour les modèles 3D.
@@ -24,3 +24,13 @@ Windows : `python scripts\install_kicad.py`. Redémarrez KiCad ensuite. Le scrip
 
 ## À compléter
 Les lignes `À vérifier` de la BOM n'ont pas pu être identifiées automatiquement (référence fabricant inconnue) : vérifiez-les sur Digi-Key. Les empreintes des potentiomètres PDB181, jacks RCJ et supports DIP sont des approximations à valider avec la datasheet.
+
+## KiCad 10
+Le script détecte automatiquement `10.0` (ou crée sa config si absente). Les symboles/empreintes 9.0 s'ouvrent dans KiCad 10.
+
+## Empreintes Digi-Key / Mouser
+Digi-Key et Mouser fournissent leurs modèles via Ultra Librarian / SnapMagic (compte requis, pas d'API publique de téléchargement). Workflow : télécharger le zip (format KiCad) depuis la page produit, le déposer dans `vendor/`, puis :
+```bash
+python3 scripts/import_vendor.py
+```
+Les `.kicad_mod`, `.kicad_sym`, `.step`/`.wrl` sont ajoutés à `Component_KC`.

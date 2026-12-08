@@ -39,7 +39,7 @@ def main():
     a = ap.parse_args()
     base = cfg_base()
     vs = [a.version] if a.version else versions(base)
-    if not vs: sys.exit(f"Aucune config KiCad trouvée dans {base}. Lancez KiCad une fois, ou utilisez --version X.Y")
+    if not vs: vs = ["10.0"]  # KiCad 10 par défaut si aucune config détectée
     for v in vs:
         d = base / v; d.mkdir(parents=True, exist_ok=True)
         for f in ("sym-lib-table", "fp-lib-table"):
