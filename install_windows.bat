@@ -12,5 +12,5 @@ python --version || (echo Python introuvable. Installez-le depuis https://www.py
 python -m pip install --upgrade easyeda2kicad
 python scripts\install_kicad.py
 echo.
-echo Termine. Pour ajouter un composant : add_part.bat C2286
+echo Termine. Pour ajouter un composant : add_part.bat C123456
 pause

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
-"""Ajoute un composant au catalogue Component_KC à partir de son numéro LCSC (ex: C2286).
-Usage: python3 scripts/add_part.py C2286 [C12345 ...] [--digikey XXX-ND --qty 5 --desc "NE555P"]
+"""Ajoute un composant au catalogue Component_KC à partir de son numéro LCSC (ex: C123456).
+Usage: python3 scripts/add_part.py C123456 [C12345 ...] [--digikey XXX-ND --qty 5 --desc "NE555P"]
 Nécessite: pip install easyeda2kicad. Télécharge symbole + empreinte + 3D (sans compte),
 les fusionne dans Component_KC et ajoute une ligne à bom/bom.csv."""
 import argparse, csv, pathlib, subprocess, sys, tempfile, zipfile
