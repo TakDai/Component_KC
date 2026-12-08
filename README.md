@@ -34,3 +34,10 @@ Digi-Key et Mouser fournissent leurs modèles via Ultra Librarian / SnapMagic (c
 python3 scripts/import_vendor.py
 ```
 Les `.kicad_mod`, `.kicad_sym`, `.step`/`.wrl` sont ajoutés à `Component_KC`.
+
+## Ajouter un composant en une commande
+```bash
+pip install easyeda2kicad
+python3 scripts/add_part.py C2286 --digikey 296-NE555P-ND --qty 4 --desc "NE555P"
+```
+Le numéro LCSC se trouve sur https://lcsc.com ou https://jlcpcb.com/parts (recherche par référence fabricant). Symbole, empreinte et 3D sont ajoutés à `Component_KC` et à la BOM.
